@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+}
+
+p{
+  margin: 15px 0 25px;
+  color: #bebdc6;
+  font-size: 18px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: radial-gradient(circle at top, #30206b, #080810 60%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: #151525;
+  background-image: radial-gradient(circle, rgba(120, 90, 255, 0.25) 1px, transparent 1px);
+  background-size: 45px 45px;
+  z-index: -1;
+  animation: stars 18s linear infinite;
+}
+
+@keyframes stars {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-45px);
+  }
+}
+
+header {
+  text-align: center;
+  padding: 45px 20px 35px;
+}
+
+.brand img {
+  width: 350px;
+  max-width: 90%;
+  filter: drop-shadow(0 0 30px rgba(120, 90, 255, 0.8));
+  transition: 0.4s;
+}
+
+.brand img:hover {
+  transform: scale(1.04);
+}
+
+#subtitle {
+  margin: 15px 0 25px;
+  color: #d8d8ee;
+  font-size: 18px;
+}
+
+input {
+  width: 90%;
+  max-width: 540px;
+  padding: 17px 22px;
+  border-radius: 35px;
+  border: 1px solid rgba(255,255,255,0.12);
+  outline: none;
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 17px;
+  box-shadow: 0 0 28px rgba(120, 90, 255, 0.35);
+  backdrop-filter: blur(12px);
+  transition: 0.3s;
+}
+
+input:focus {
+  transform: scale(1.03);
+  box-shadow: 0 0 45px rgba(120, 90, 255, 0.8);
+}
+
+.langs {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.langs button {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.langs button:hover {
+  background: #7257ff;
+}
+
+main {
+  width: 92%;
+  max-width: 1250px;
+  margin: 25px auto 50px;
+}
+
+#message {
+  text-align: center;
+  color: #ffd56a;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+#movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 26px;
+}
+
+.movie {
+  background: rgba(255,255,255,0.075);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 22px;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+  transition: 0.35s;
+  animation: showCard 0.55s;
+}
+
+.movie:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 38px rgba(115, 90, 255, 0.65);
+}
+
+@keyframes showCard {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.movie img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background: #191927;
+}
+
+.movie-info {
+  padding: 16px;
+}
+
+.movie-info h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.movie-info p {
+  margin: 5px 0;
+  color: #d3d3dd;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+button,
+a {
+  border: none;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 13px;
+  background: #7257ff;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.trailer {
+  background: #e63946;
+}
+
+.watch {
+  background: #2f80ed;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 5;
+}
+
+.modal-box {
+  background: #151525;
+  max-width: 780px;
+  width: 100%;
+  border-radius: 24px;
+  padding: 26px;
+  position: relative;
+  box-shadow: 0 0 45px rgba(120, 90, 255, 0.55);
+}
+
+#close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: #ff3b3b;
+  font-size: 22px;
+}
+
+.modal-content {
+  display: flex;
+  gap: 22px;
+}
+
+.modal-content img {
+  width: 230px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.modal-content p {
+  color: #dddddd;
+}
+
+@media (max-width: 650px) {
+  .brand img {
+    width: 290px;
+  }
+
+  .modal-content {
+    flex-direction: column;
+  }
+
+  .modal-content img {
+    width: 100%;
+  }
+
+  #movies {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .movie img {
+    height: 260px;
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineWave</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="CineWave logo">
+    </div>
+
+    <p id="subtitle">Search movies, watch trailers and see details</p>
+
+    <input id="search" type="text" placeholder="Search movie...">
+
+    <div class="langs">
+      <button onclick="changeLang('en')">EN</button>
+      <button onclick="changeLang('ua')">UA</button>
+      <button onclick="changeLang('ru')">RU</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="message"></p>
+    <div id="movies"></div>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <button id="close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+    <p>made by v1nx.dev</p>
+  <script src="script.js"></script>
+</body>
+</html>
